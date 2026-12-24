@@ -138,17 +138,20 @@ function LeaveForm({ isYesterday = false }: Props) {
   };
 
   const addFormGroup = () => {
-    setFormGroups((prev) => [
-      ...prev,
-      {
-        id: nextWorkId.current++,
-        workValues: {
-          workclass: settingValue.projectcode,
-          workstarttime: settingValue.starttime,
-          workendtime: settingValue.endtime,
+    setFormGroups((prev) => {
+      const lastGroup = prev[prev.length - 1];
+      return [
+        ...prev,
+        {
+          id: nextWorkId.current++,
+          workValues: {
+            workclass: settingValue.projectcode,
+            workstarttime: lastGroup.workValues.workendtime,
+            workendtime: formValues.time,
+          },
         },
-      },
-    ]);
+      ];
+    });
   };
 
   const removeFormGroup = (id: number) => {
